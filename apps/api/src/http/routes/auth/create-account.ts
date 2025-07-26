@@ -3,6 +3,7 @@ import type { ZodTypeProvider } from "fastify-type-provider-zod"
 import z from "zod"
 import { prisma } from "@/lib"
 import { hash } from "bcryptjs"
+import { BadRequestError } from "../_errors"
 
 export async function createAccount(app: FastifyInstance) {
   app.withTypeProvider<ZodTypeProvider>().post(
@@ -25,11 +26,8 @@ export async function createAccount(app: FastifyInstance) {
         where: { email },
       })
 
-      if (userAlreadyExists) {
-        return reply.status(400).send({
-          message: "user with same email already exists",
-        })
-      }
+      if (userAlreadyExists)
+        throw new BadRequestError("user with same email already exists")
 
       const [, domain] = email.split("@")
 
