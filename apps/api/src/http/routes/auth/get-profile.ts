@@ -3,42 +3,48 @@ import type { FastifyInstance } from "fastify"
 import type { ZodTypeProvider } from "fastify-type-provider-zod"
 import { BadRequestError } from "../_errors"
 import z from "zod"
+import { auth } from "@/http/middleware"
 
 export async function getProfile(app: FastifyInstance) {
-  app.withTypeProvider<ZodTypeProvider>().get(
-    "/profile",
-    {
-      schema: {
-        tags: ["auth"],
-        summary: "Get authenticated user profile",
-        response: {
-          200: z.object({
-            user: z.object({
-              id: z.uuid(),
-              name: z.string().nullable(),
-              email: z.email(),
-              avatarUrl: z.url().nullable(),
+  app
+    .withTypeProvider<ZodTypeProvider>()
+    .register(auth)
+    .get(
+      "/profile",
+      {
+        schema: {
+          tags: ["auth"],
+          summary: "Get authenticated user profile",
+          response: {
+            200: z.object({
+              user: z.object({
+                id: z.uuid(),
+                name: z.string().nullable(),
+                email: z.email(),
+                avatarUrl: z.url().nullable(),
+              }),
             }),
-          }),
+          },
         },
       },
-    },
-    async (request, reply) => {
-      const { sub } = await request.jwtVerify<{ sub: string }>()
+      async (request, reply) => {
+        console.log(request)
 
-      const user = await prisma.user.findUnique({
-        where: { id: sub },
-        select: {
-          id: true,
-          name: true,
-          email: true,
-          avatarUrl: true,
-        },
-      })
+        const userId = await request.getCurrentUserId()
 
-      if (!user) throw new BadRequestError("User not found")
+        const user = await prisma.user.findUnique({
+          where: { id: userId },
+          select: {
+            id: true,
+            name: true,
+            email: true,
+            avatarUrl: true,
+          },
+        })
 
-      return reply.status(200).send({ user })
-    }
-  )
+        if (!user) throw new BadRequestError("User not found")
+
+        return reply.status(200).send({ user })
+      }
+    )
 }
