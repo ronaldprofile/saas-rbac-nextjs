@@ -10,7 +10,13 @@ import {
   ZodTypeProvider,
 } from "fastify-type-provider-zod"
 
-import { createAccount, authenticateWithPassword, getProfile } from "./routes"
+import {
+  createAccount,
+  authenticateWithPassword,
+  getProfile,
+  requestPasswordRecover,
+  resetPassword,
+} from "./routes"
 import { errorHandler } from "./routes/error-handler"
 
 const app = fastify().withTypeProvider<ZodTypeProvider>()
@@ -46,6 +52,8 @@ app.register(fastifyCors)
 app.register(createAccount)
 app.register(authenticateWithPassword)
 app.register(getProfile)
+app.register(requestPasswordRecover)
+app.register(resetPassword)
 
 app
   .listen({ port: 3333 })
