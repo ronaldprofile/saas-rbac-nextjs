@@ -28,8 +28,6 @@ export async function getProfile(app: FastifyInstance) {
         },
       },
       async (request, reply) => {
-        console.log(request)
-
         const userId = await request.getCurrentUserId()
 
         const user = await prisma.user.findUnique({

@@ -16,6 +16,7 @@ import {
   getProfile,
   requestPasswordRecover,
   resetPassword,
+  authenticateWithGithub,
 } from "./routes"
 import { errorHandler } from "./routes/error-handler"
 
@@ -51,6 +52,7 @@ app.register(fastifyCors)
 // routes
 app.register(createAccount)
 app.register(authenticateWithPassword)
+app.register(authenticateWithGithub)
 app.register(getProfile)
 app.register(requestPasswordRecover)
 app.register(resetPassword)
