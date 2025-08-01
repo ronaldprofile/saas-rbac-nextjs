@@ -19,6 +19,7 @@ import {
   authenticateWithGithub,
 } from "./routes"
 import { errorHandler } from "./routes/error-handler"
+import { env } from "@saas/env"
 
 const app = fastify().withTypeProvider<ZodTypeProvider>()
 
@@ -34,7 +35,15 @@ app.register(fastifySwagger, {
       description: "Full-stack SaaS app with multi tenant & RBAC",
       version: "1.0.0",
     },
-    servers: [],
+    components: {
+      securitySchemes: {
+        bearerAuth: {
+          type: "http",
+          scheme: "bearer",
+          bearerFormat: "JWT",
+        },
+      },
+    },
   },
   transform: jsonSchemaTransform,
 })
@@ -44,7 +53,7 @@ app.register(fastifySwaggerUI, {
 })
 
 app.register(fastifyJWT, {
-  secret: "my-jwt-secret",
+  secret: env.JWT_SECRET,
 })
 
 app.register(fastifyCors)
@@ -58,5 +67,5 @@ app.register(requestPasswordRecover)
 app.register(resetPassword)
 
 app
-  .listen({ port: 3333 })
+  .listen({ port: env.SERVER_PORT })
   .then(() => console.log("Server is running on port 3333"))

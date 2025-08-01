@@ -3,6 +3,7 @@ import type { FastifyInstance } from "fastify"
 import type { ZodTypeProvider } from "fastify-type-provider-zod"
 import { z } from "zod"
 import { BadRequestError } from "../_errors"
+import { env } from "@saas/env"
 
 export async function authenticateWithGithub(app: FastifyInstance) {
   app.withTypeProvider<ZodTypeProvider>().post(
@@ -26,15 +27,15 @@ export async function authenticateWithGithub(app: FastifyInstance) {
         "https://github.com/login/oauth/access_token"
       )
 
-      githubOAuthURL.searchParams.set("client_id", "Ov23li4iJ6L52wgqRyFF")
+      githubOAuthURL.searchParams.set("client_id", env.GITHUB_OAUTH_CLIENT_ID)
       githubOAuthURL.searchParams.set(
         "client_secret",
-        "be10ce02afa1197def6310556822b9bcfd4d50b0"
+        env.GITHUB_OAUTH_CLIENT_SECRET
       )
       githubOAuthURL.searchParams.set("code", code)
       githubOAuthURL.searchParams.set(
         "redirect_uri",
-        "http://localhost:3000/api/auth/callback"
+        env.GITHUB_OAUTH_REDIRECT_URI
       )
 
       try {
