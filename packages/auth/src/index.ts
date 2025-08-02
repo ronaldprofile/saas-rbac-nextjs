@@ -16,6 +16,7 @@ import { inviteSubject } from "./subjects/invite"
 export * from "./models/user"
 export * from "./models/organization"
 export * from "./models/project"
+export * from "./roles"
 
 const appAbilitiesSchema = z.union([
   userSubject,
@@ -46,5 +47,9 @@ export function defineAbilityFor(user: User) {
       return subject.__typename
     },
   })
+
+  ability.can = ability.can.bind(ability)
+  ability.cannot = ability.cannot.bind(ability)
+
   return ability
 }

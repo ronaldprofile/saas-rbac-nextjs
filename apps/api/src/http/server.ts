@@ -17,9 +17,18 @@ import {
   requestPasswordRecover,
   resetPassword,
   authenticateWithGithub,
+  createOrganization,
 } from "./routes"
 import { errorHandler } from "./routes/error-handler"
 import { env } from "@saas/env"
+import {
+  getMembership,
+  getOrganization,
+  getOrganizations,
+  shutdownOrganization,
+  transferOrganization,
+  updateOrganization,
+} from "./routes/orgs"
 
 const app = fastify().withTypeProvider<ZodTypeProvider>()
 
@@ -65,6 +74,14 @@ app.register(authenticateWithGithub)
 app.register(getProfile)
 app.register(requestPasswordRecover)
 app.register(resetPassword)
+
+app.register(createOrganization)
+app.register(updateOrganization)
+app.register(getMembership)
+app.register(getOrganizations)
+app.register(getOrganization)
+app.register(shutdownOrganization)
+app.register(transferOrganization)
 
 app
   .listen({ port: env.SERVER_PORT })
