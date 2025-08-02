@@ -35,6 +35,7 @@ import {
   getProject,
   getProjects,
 } from "./routes/projects"
+import { getMembers, removeMember, updateMember } from "./routes/members"
 
 const app = fastify().withTypeProvider<ZodTypeProvider>()
 
@@ -93,6 +94,10 @@ app.register(createProject)
 app.register(deleteProject)
 app.register(getProject)
 app.register(getProjects)
+
+app.register(getMembers)
+app.register(updateMember)
+app.register(removeMember)
 
 app
   .listen({ port: env.SERVER_PORT })
