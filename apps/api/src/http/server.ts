@@ -45,6 +45,7 @@ import {
   rejectInvite,
   revokeInvite,
 } from "./routes/invites"
+import { getOrganizationBilling } from "./routes/billing"
 
 const app = fastify().withTypeProvider<ZodTypeProvider>()
 
@@ -115,6 +116,8 @@ app.register(acceptInvite)
 app.register(rejectInvite)
 app.register(revokeInvite)
 app.register(getPendingInvites)
+
+app.register(getOrganizationBilling)
 
 app
   .listen({ port: env.SERVER_PORT })
