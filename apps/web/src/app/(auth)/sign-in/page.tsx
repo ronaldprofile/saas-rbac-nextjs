@@ -1,5 +1,5 @@
-import { Form } from "./form"
+import { SignInForm } from "./form"
 
 export default function SignInPage() {
-  return <Form />
+  return <SignInForm />
 }

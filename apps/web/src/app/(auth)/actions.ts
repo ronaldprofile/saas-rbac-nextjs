@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation"
 
-export async function signInWithGithub() {
+export async function signInWithGithubAction() {
   const githubSignInURL = new URL("https://github.com/login/oauth/authorize")
 
   githubSignInURL.searchParams.set("client_id", "Ov23li4iJ6L52wgqRyFF")

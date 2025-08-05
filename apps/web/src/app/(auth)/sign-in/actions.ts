@@ -13,7 +13,7 @@ const signInSchema = z.object({
   password: z.string().min(1, { error: "Provide a password" }),
 })
 
-export async function signInWithEmailAndPassword(formData: FormData) {
+export async function signInWithEmailAndPasswordAction(formData: FormData) {
   const validation = signInSchema.safeParse(Object.fromEntries(formData))
 
   if (!validation.success) {

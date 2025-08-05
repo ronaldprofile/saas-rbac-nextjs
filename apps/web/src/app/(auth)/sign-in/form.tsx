@@ -2,7 +2,7 @@
 
 import { AlertTriangle, Loader2 } from "lucide-react"
 import { Label } from "@/components/ui/label"
-import { signInWithEmailAndPassword } from "./actions"
+import { signInWithEmailAndPasswordAction } from "./actions"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Separator } from "@/components/ui/separator"
@@ -12,11 +12,11 @@ import Image from "next/image"
 import GithubIcon from "@/assets/github-icon.svg"
 import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert"
 import { useFormState } from "@/hooks"
-import { signInWithGithub } from "../actions"
+import { signInWithGithubAction } from "../actions"
 
-export function Form() {
+export function SignInForm() {
   const [formState, handleSubmit, isPending] = useFormState(
-    signInWithEmailAndPassword
+    signInWithEmailAndPasswordAction
   )
 
   const { errors, message, success } = formState
@@ -86,7 +86,7 @@ export function Form() {
 
       <Separator className="w-full" />
 
-      <form action={signInWithGithub}>
+      <form action={signInWithGithubAction}>
         <Button
           variant={"outline"}
           type="submit"
