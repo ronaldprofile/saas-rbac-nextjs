@@ -15,7 +15,6 @@ import { getCurrentOrganization } from "@/auth/get-current-organization"
 
 export async function OrganizationSwitcher() {
   const organizationSlug = await getCurrentOrganization()
-
   const { organizations } = await getOrganizations()
 
   const currentOrganization = organizations.find(

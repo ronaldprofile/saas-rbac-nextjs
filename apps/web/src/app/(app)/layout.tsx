@@ -1,4 +1,5 @@
 import { isAuthenticated } from "@/auth/is-authenticated"
+import { Header } from "@/components/header"
 import { redirect } from "next/navigation"
 
 export default async function AppLayout({
