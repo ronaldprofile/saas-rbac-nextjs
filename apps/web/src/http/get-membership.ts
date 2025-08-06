@@ -1,0 +1,19 @@
+import type { Role } from "@saas/auth"
+import { api } from "./http-client"
+
+interface GetMembershipResponse {
+  membership: {
+    id: string
+    userId: string
+    role: Role
+    organizationId: string
+  }
+}
+
+export async function getMembership(orgSlug: string) {
+  const result = await api
+    .get(`organizations/${orgSlug}/membership`)
+    .json<GetMembershipResponse>()
+
+  return result
+}

@@ -1,5 +1,6 @@
 import ky from "ky"
 import { getCookie } from "cookies-next"
+import { env } from "@saas/env"
 
 async function getToken() {
   if (typeof window === "undefined") {
@@ -11,7 +12,7 @@ async function getToken() {
 }
 
 export const api = ky.create({
-  prefixUrl: "http://localhost:3333",
+  prefixUrl: env.NEXT_PUBLIC_API_URL,
   headers: {
     Accept: "application/json",
     "Content-Type": "application/json",

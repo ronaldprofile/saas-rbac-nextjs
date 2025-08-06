@@ -22,6 +22,7 @@ export async function getMembership(app: FastifyInstance) {
             200: z.object({
               membership: z.object({
                 id: z.uuid(),
+                userId: z.uuid(),
                 role: roleSchema,
                 organizationId: z.string(),
               }),
@@ -37,6 +38,7 @@ export async function getMembership(app: FastifyInstance) {
           membership: {
             id: membership.id,
             role: roleSchema.parse(membership.role),
+            userId: membership.userId,
             organizationId: membership.organizationId,
           },
         }
