@@ -1,11 +1,12 @@
 import { isAuthenticated } from "@/auth/is-authenticated"
-import { Header } from "@/components/header"
 import { redirect } from "next/navigation"
 
 export default async function AppLayout({
   children,
+  sheet,
 }: Readonly<{
   children: React.ReactNode
+  sheet: React.ReactNode
 }>) {
   const isLogged = await isAuthenticated()
 
@@ -13,5 +14,9 @@ export default async function AppLayout({
     redirect("/sign-in")
   }
 
-  return <>{children}</>
+  return (
+    <>
+      {children} {sheet}
+    </>
+  )
 }
