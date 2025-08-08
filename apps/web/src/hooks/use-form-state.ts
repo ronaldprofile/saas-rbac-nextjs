@@ -8,6 +8,7 @@ interface FormState {
 
 export function useFormState(
   action: (formData: FormData) => Promise<FormState>,
+  onSuccess?: () => Promise<void> | void,
   initialState?: FormState
 ) {
   const [isPending, startTransition] = useTransition()
@@ -28,6 +29,11 @@ export function useFormState(
 
     startTransition(async () => {
       const state = await action(formData)
+
+      if (state.success === true && onSuccess) {
+        await onSuccess()
+      }
+
       setFormState(state)
     })
   }

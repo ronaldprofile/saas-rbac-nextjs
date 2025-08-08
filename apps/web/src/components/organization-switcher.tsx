@@ -26,7 +26,7 @@ export async function OrganizationSwitcher() {
       <DropdownMenuTrigger className="focus-visible:ring-primary hover:bg-muted flex w-[168px] cursor-pointer items-center gap-2 rounded p-1 text-sm font-medium transition-colors outline-none focus-visible:ring-2">
         {currentOrganization ? (
           <>
-            <Avatar className="mr-2 size-4">
+            <Avatar className="size-4">
               {currentOrganization.avatarUrl && (
                 <AvatarImage
                   src={currentOrganization.avatarUrl}
@@ -58,7 +58,7 @@ export async function OrganizationSwitcher() {
           {organizations.map((org) => (
             <DropdownMenuItem asChild key={org.id}>
               <Link href={`/organization/${org.slug}`}>
-                <Avatar className="mr-2 size-4">
+                <Avatar className="size-4">
                   {org.avatarUrl && (
                     <AvatarImage src={org.avatarUrl} alt={org.name} />
                   )}

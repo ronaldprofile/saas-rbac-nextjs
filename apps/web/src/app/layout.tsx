@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import "./globals.css"
 
 import { Geist } from "next/font/google"
-import { ThemeProvider } from "@/components/theme/theme-provider"
+import { Providers } from "./providers"
 
 const geist = Geist({
   subsets: ["latin"],
@@ -20,14 +20,7 @@ export default function RootLayout({
   return (
     <html lang="pt-br" suppressHydrationWarning>
       <body className={`${geist.className} antialiased`}>
-        <ThemeProvider
-          attribute={"class"}
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          {children}
-        </ThemeProvider>
+        <Providers>{children}</Providers>
       </body>
     </html>
   )
