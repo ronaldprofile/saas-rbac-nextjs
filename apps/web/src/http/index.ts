@@ -15,3 +15,4 @@ export * from "./get-billing"
 
 export * from "./get-members"
 export * from "./remove-member"
+export * from "./update-member"

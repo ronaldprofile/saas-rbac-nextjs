@@ -8,6 +8,7 @@ import { organizationSchema } from "@saas/auth"
 import { ArrowLeftRight, UserMinus } from "lucide-react"
 import Image from "next/image"
 import { removeMemberAction } from "./actions"
+import { UpdateMemberRole } from "./update-member-role"
 
 export async function MemberList() {
   const currentOrg = await getCurrentOrganization()
@@ -27,6 +28,7 @@ export async function MemberList() {
   )
 
   const canRemoveUser = permissions?.can("delete", "User")
+  const canUpdateUser = permissions?.cannot("update", "User")
 
   return (
     <div className="space-y-4">
@@ -90,6 +92,12 @@ export async function MemberList() {
                           Transfer ownership
                         </Button>
                       )}
+
+                      <UpdateMemberRole
+                        memberId={member.id}
+                        value={member.role}
+                        disabled={isOwnership || isMembership || canUpdateUser}
+                      />
 
                       {canRemoveUser && (
                         <form action={removeMemberAction.bind(null, member.id)}>
