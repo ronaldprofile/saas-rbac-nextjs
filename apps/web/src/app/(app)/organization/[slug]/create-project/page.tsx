@@ -1,4 +1,3 @@
-import { Header } from "@/components/header"
 import { ProjectForm } from "./project-form"
 import { ability } from "@/auth/get-permissions"
 import { redirect } from "next/navigation"

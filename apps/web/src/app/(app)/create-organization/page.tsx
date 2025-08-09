@@ -1,5 +1,5 @@
-import { OrganizationForm } from "./organization-form"
 import { Header } from "@/components/header"
+import { OrganizationForm } from "../organization/[slug]/organization-form"
 
 export default async function createOrganizationPage() {
   return (

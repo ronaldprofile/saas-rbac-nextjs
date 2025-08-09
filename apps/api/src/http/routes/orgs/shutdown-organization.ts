@@ -3,7 +3,7 @@ import { prisma } from "@/lib"
 import type { FastifyInstance } from "fastify"
 import type { ZodTypeProvider } from "fastify-type-provider-zod"
 import { z } from "zod"
-import { BadRequestError, UnauthorizedError } from "../_errors"
+import { UnauthorizedError } from "../_errors"
 import { organizationSchema } from "@saas/auth"
 import { getUserPermissions } from "@/utils/get-user-permissions"
 

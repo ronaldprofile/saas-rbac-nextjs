@@ -5,12 +5,28 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { useFormState } from "@/hooks"
-import { organizationAction } from "./actions"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { AlertTriangle, CheckCircle, Loader2 } from "lucide-react"
+import {
+  createOrganizationAction,
+  updateOrganizationAction,
+  type OrganizationSchema,
+} from "./actions"
 
-export function OrganizationForm() {
-  const [formState, handleSubmit, isPending] = useFormState(organizationAction)
+type OrganizationProps = {
+  isUpdating?: boolean
+  initialData?: OrganizationSchema
+}
+
+export function OrganizationForm({
+  isUpdating,
+  initialData,
+}: OrganizationProps) {
+  const formAction = isUpdating
+    ? updateOrganizationAction
+    : createOrganizationAction
+
+  const [formState, handleSubmit, isPending] = useFormState(formAction)
 
   const { errors, message, success } = formState
   const showAlert = success === false && message
@@ -35,7 +51,12 @@ export function OrganizationForm() {
 
       <div className="space-y-2">
         <Label htmlFor="name">Name</Label>
-        <Input name="name" type="name" id="name" />
+        <Input
+          name="name"
+          type="name"
+          id="name"
+          defaultValue={initialData?.name}
+        />
 
         {errors?.name && (
           <p className="text-sm text-red-500 dark:text-red-400">
@@ -52,6 +73,7 @@ export function OrganizationForm() {
           id="domain"
           inputMode="url"
           placeholder="example.com"
+          defaultValue={initialData?.domain ?? undefined}
         />
 
         {errors?.domain && (
@@ -66,6 +88,7 @@ export function OrganizationForm() {
           <Checkbox
             id="shouldAttachUsersByDomain"
             name="shouldAttachUsersByDomain"
+            defaultChecked={initialData?.shouldAttachUsersByDomain}
           />
           <div className="space-y-2">
             <Label htmlFor="shouldAttachUsersByDomain">

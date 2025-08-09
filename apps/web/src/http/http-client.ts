@@ -13,10 +13,6 @@ async function getToken() {
 
 export const api = ky.create({
   prefixUrl: env.NEXT_PUBLIC_API_URL,
-  headers: {
-    Accept: "application/json",
-    "Content-Type": "application/json",
-  },
   hooks: {
     beforeRequest: [
       async (request) => {

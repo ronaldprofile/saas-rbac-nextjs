@@ -1,7 +1,9 @@
 "use server"
 
-import { createOrganization } from "@/http"
+import { getCurrentOrganization } from "@/auth/get-current-organization"
+import { createOrganization, updateOrganization } from "@/http"
 import { HTTPError } from "ky"
+import { revalidateTag } from "next/cache"
 import { z } from "zod"
 
 const organizationSchema = z
@@ -42,7 +44,9 @@ const organizationSchema = z
     }
   )
 
-export async function organizationAction(formData: FormData) {
+export type OrganizationSchema = z.infer<typeof organizationSchema>
+
+export async function createOrganizationAction(formData: FormData) {
   const validation = organizationSchema.safeParse(Object.fromEntries(formData))
 
   if (!validation.success) {
@@ -59,6 +63,50 @@ export async function organizationAction(formData: FormData) {
       name,
       shouldAttachUsersByDomain,
     })
+
+    revalidateTag("organizations")
+  } catch (error) {
+    if (error instanceof HTTPError) {
+      const { message } = await error.response.json<{ message: string }>()
+      return { success: false, message, errors: null }
+    }
+
+    return {
+      success: false,
+      message: "Unexpected error, try again in a few minutes.",
+      errors: null,
+    }
+  }
+
+  return {
+    success: true,
+    message: "Successfully saved organization",
+    errors: null,
+  }
+}
+
+export async function updateOrganizationAction(formData: FormData) {
+  const validation = organizationSchema.safeParse(Object.fromEntries(formData))
+
+  if (!validation.success) {
+    const errors = z.treeifyError(validation.error).properties
+
+    return { success: false, message: null, errors }
+  }
+
+  try {
+    const { name, domain, shouldAttachUsersByDomain } = validation.data
+
+    const currentOrg = await getCurrentOrganization()
+
+    await updateOrganization({
+      orgSlug: currentOrg!,
+      domain,
+      name,
+      shouldAttachUsersByDomain,
+    })
+
+    revalidateTag("organizations")
   } catch (error) {
     if (error instanceof HTTPError) {
       const { message } = await error.response.json<{ message: string }>()

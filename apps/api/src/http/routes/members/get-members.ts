@@ -30,6 +30,7 @@ export async function getMembers(app: FastifyInstance) {
                   name: z.string().nullable(),
                   avatarUrl: z.url().nullable(),
                   userId: z.uuid(),
+                  email: z.email(),
                 })
               ),
             }),

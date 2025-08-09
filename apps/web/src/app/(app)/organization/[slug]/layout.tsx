@@ -1,5 +1,5 @@
 import { Header } from "@/components/header"
-import { OrganizationTabs } from "./components/Tabs"
+import { OrganizationTabs } from "./tabs"
 
 export default function OrgLayout({
   children,
