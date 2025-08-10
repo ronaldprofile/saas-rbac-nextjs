@@ -11,7 +11,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { useFormState } from "@/hooks"
-import { AlertTriangle, CheckCircle, Loader2, UserPlus } from "lucide-react"
+import { AlertTriangle, Loader2, UserPlus } from "lucide-react"
 import { createInviteAction } from "./actions"
 
 export function CreateInviteForm() {
