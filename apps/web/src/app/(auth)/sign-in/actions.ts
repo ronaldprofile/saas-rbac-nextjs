@@ -1,6 +1,6 @@
 "use server"
 
-import { signInWithPassword } from "@/http"
+import { acceptInvite, signInWithPassword } from "@/http"
 import { HTTPError } from "ky"
 import { cookies } from "next/headers"
 import { redirect } from "next/navigation"
@@ -34,6 +34,14 @@ export async function signInWithEmailAndPasswordAction(formData: FormData) {
     cookiesStore.set("token", token, {
       maxAge: 60 * 60 * 24 * 7, // 7 days
     })
+
+    const inviteId = cookiesStore.get("inviteId")?.value
+    if (inviteId) {
+      try {
+        await acceptInvite(inviteId)
+        cookiesStore.delete("inviteId")
+      } catch (error) {}
+    }
   } catch (error) {
     if (error instanceof HTTPError) {
       const { message } = await error.response.json<{ message: string }>()

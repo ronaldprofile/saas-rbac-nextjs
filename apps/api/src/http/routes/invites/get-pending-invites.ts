@@ -4,6 +4,7 @@ import type { FastifyInstance } from "fastify"
 import type { ZodTypeProvider } from "fastify-type-provider-zod"
 import { BadRequestError } from "../_errors"
 import { z } from "zod"
+import { roleSchema } from "@saas/auth"
 
 export async function getPendingInvites(app: FastifyInstance) {
   app
@@ -23,6 +24,7 @@ export async function getPendingInvites(app: FastifyInstance) {
                   id: z.uuid(),
                   email: z.email(),
                   createdAt: z.date(),
+                  role: roleSchema,
                   organization: z.object({
                     name: z.string(),
                   }),

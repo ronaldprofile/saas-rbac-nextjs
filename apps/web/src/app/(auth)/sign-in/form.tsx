@@ -13,8 +13,12 @@ import GithubIcon from "@/assets/github-icon.svg"
 import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert"
 import { useFormState } from "@/hooks"
 import { signInWithGithubAction } from "../actions"
+import { useSearchParams } from "next/navigation"
 
 export function SignInForm() {
+  const searchParams = useSearchParams()
+  const emailDefaultValue = searchParams.get("email") ?? ""
+
   const [formState, handleSubmit, isPending] = useFormState(
     signInWithEmailAndPasswordAction
   )
@@ -36,7 +40,12 @@ export function SignInForm() {
 
         <div className="space-y-2">
           <Label htmlFor="email">Email</Label>
-          <Input name="email" type="email" id="email" />
+          <Input
+            name="email"
+            type="email"
+            id="email"
+            defaultValue={emailDefaultValue}
+          />
 
           {errors?.email && (
             <p className="text-sm text-red-500 dark:text-red-400">

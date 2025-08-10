@@ -1,4 +1,4 @@
-import { signInWithGithub } from "@/http"
+import { acceptInvite, signInWithGithub } from "@/http"
 import { cookies } from "next/headers"
 import { NextResponse, type NextRequest } from "next/server"
 
@@ -20,6 +20,14 @@ export async function GET(request: NextRequest) {
   cookieStore.set("token", token, {
     maxAge: 60 * 60 * 24 * 7, // 7 days
   })
+
+  const inviteId = cookieStore.get("inviteId")?.value
+  if (inviteId) {
+    try {
+      await acceptInvite(inviteId)
+      cookieStore.delete("inviteId")
+    } catch (error) {}
+  }
 
   const redirectUrl = request.nextUrl.clone()
   redirectUrl.pathname = "/"

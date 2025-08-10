@@ -1,10 +1,17 @@
 import { Separator } from "@/components/ui/separator"
-import { getInvite } from "@/http"
+import { acceptInvite, getInvite } from "@/http"
 import { z } from "zod"
 import dayjs from "dayjs"
 import relativeTime from "dayjs/plugin/relativeTime"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import Image from "next/image"
+import { Button } from "@/components/ui/button"
+import { LogIn, LogOut } from "lucide-react"
+import { redirect } from "next/navigation"
+import { cookies } from "next/headers"
+import { isAuthenticated } from "@/auth/is-authenticated"
+import { auth } from "@/auth/get-user"
+import Link from "next/link"
 dayjs.extend(relativeTime)
 
 const paramsSchema = z.object({
@@ -25,6 +32,32 @@ export default async function InvitePage({
   const { id } = data
 
   const { invite } = await getInvite(id)
+  const isUserAuthenticated = await isAuthenticated()
+
+  let currentUserEmail = null
+
+  if (isUserAuthenticated) {
+    const { user } = await auth()
+    currentUserEmail = user.email
+  }
+
+  const authenticatedWithSameEmailFromInvite = currentUserEmail === invite.email
+
+  async function signInFromInviteAction() {
+    "use server"
+
+    const cookieStore = await cookies()
+    cookieStore.set("inviteId", id)
+
+    redirect(`/sign-in?=email=${invite.email}`)
+  }
+
+  async function acceptInviteAction() {
+    "use server"
+
+    await acceptInvite(id)
+    redirect("/")
+  }
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center px-4">
@@ -55,6 +88,53 @@ export default async function InvitePage({
         </div>
 
         <Separator />
+
+        {!isUserAuthenticated && (
+          <form action={signInFromInviteAction}>
+            <Button variant={"secondary"} className="w-full">
+              <LogIn className="mr-2 size-4" />
+              Sign in to accept invite
+            </Button>
+          </form>
+        )}
+
+        {authenticatedWithSameEmailFromInvite && (
+          <form action={acceptInviteAction}>
+            <Button variant={"secondary"} className="w-full">
+              <LogIn className="mr-2 size-4" />
+              Join {invite.organization.name}
+            </Button>
+          </form>
+        )}
+
+        {isUserAuthenticated && !authenticatedWithSameEmailFromInvite && (
+          <div className="space-y-4">
+            <p className="text-muted-foreground text-center text-sm leading-relaxed text-balance">
+              This invite was sent to{" "}
+              <span className="text-foreground font-medium">
+                {invite.email}
+              </span>{" "}
+              but you are currently authenticated as{" "}
+              <span className="text-foreground font-medium">
+                {currentUserEmail}
+              </span>
+              .
+            </p>
+
+            <div className="space-y-2">
+              <Button className="w-full" variant="secondary" asChild>
+                <a href="/api/auth/sign-out">
+                  <LogOut className="mr-2 size-4" />
+                  Sign out from {currentUserEmail}
+                </a>
+              </Button>
+
+              <Button className="w-full" variant="outline" asChild>
+                <Link href="/">Back to dashboard</Link>
+              </Button>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   )
