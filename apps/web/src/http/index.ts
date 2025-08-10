@@ -19,4 +19,5 @@ export * from "./update-member"
 
 export * from "./get-invites"
 export * from "./revoke-invite"
+export * from "./get-invite"
 export * from "./create-invite"
