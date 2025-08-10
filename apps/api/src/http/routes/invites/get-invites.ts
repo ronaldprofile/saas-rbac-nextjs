@@ -5,6 +5,7 @@ import type { ZodTypeProvider } from "fastify-type-provider-zod"
 import { z } from "zod"
 import { UnauthorizedError } from "../_errors"
 import { getUserPermissions } from "@/utils/get-user-permissions"
+import { roleSchema } from "@saas/auth"
 
 export async function getInvites(app: FastifyInstance) {
   app
@@ -27,6 +28,7 @@ export async function getInvites(app: FastifyInstance) {
                   id: z.uuid(),
                   email: z.email(),
                   createdAt: z.date(),
+                  role: roleSchema,
                   author: z
                     .object({
                       id: z.uuid(),
@@ -59,6 +61,7 @@ export async function getInvites(app: FastifyInstance) {
             id: true,
             email: true,
             createdAt: true,
+            role: true,
             author: {
               select: {
                 id: true,

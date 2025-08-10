@@ -35,7 +35,7 @@ export function ProjectForm() {
       {showAlert && (
         <Alert variant={"destructive"}>
           <AlertTriangle className="size-4" />
-          <AlertTitle>Save organization failed!</AlertTitle>
+          <AlertTitle>Save project failed!</AlertTitle>
           <AlertDescription>{message}</AlertDescription>
         </Alert>
       )}
